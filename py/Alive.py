@@ -14,7 +14,7 @@ SOURCE_URLS = (
     "https://raw.githubusercontent.com/MarinaAqua/ProxyIP/main/Alive.txt",
     "https://raw.githubusercontent.com/FoolVPN-ID/Nautica/main/proxyList.txt",
 )
-TARGET_COUNTRIES = ("HK", "SG", "US", "JP", "UK", "AU")
+TARGET_COUNTRIES = ("HK", "SG", "US", "JP", "UK", "AU", "TW", "TR")
 CHECK_HOST = "speed.cloudflare.com"
 CHECK_PATH = "/cdn-cgi/trace"
 CHECK_TIMEOUT = 4.0
