@@ -27,7 +27,7 @@ DEFAULT_SOURCE_URLS = (
     "https://raw.githubusercontent.com/MarinaAqua/ProxyIP/main/Alive.txt",
     "https://raw.githubusercontent.com/FoolVPN-ID/Nautica/main/proxyList.txt",
 )
-DEFAULT_TARGET_COUNTRIES = ("HK", "SG", "US", "UK", "AU")
+DEFAULT_TARGET_COUNTRIES = ("HK", "SG", "US", "UK", "AU", "JP", "TW", "TR")
 DEFAULT_CHECK_HOST = "speed.cloudflare.com"
 CHECK_PATH = "/cdn-cgi/trace"
 DEFAULT_CHECK_TIMEOUT = 4.0
@@ -53,6 +53,20 @@ COUNTRY_ALIASES = {
     "澳大利亚": "AU",
     "澳洲": "AU",
     "AUSTRALIA": "AU",
+    "JP": "JP",
+    "日本": "JP",
+    "JAPAN": "JP",
+    "TW": "TW",
+    "台湾": "TW",
+    "台灣": "TW",
+    "中国台湾": "TW",
+    "TAIWAN": "TW",
+    "TR": "TR",
+    "土耳其": "TR",
+    "TURKEY": "TR",
+    "TURKIYE": "TR",
+    "TÜRKIYE": "TR",
+    "TÜRKİYE": "TR",
 }
 TAGGED_PROXY_PATTERN = re.compile(r"^(?P<ip>[^:\s#]+):(?P<port>\d+)\#(?P<meta>.+)$")
 
@@ -598,7 +612,15 @@ def run_alive(args: argparse.Namespace) -> int:
         source_urls = []
     else:
         source_urls = list(DEFAULT_SOURCE_URLS)
-    target_countries = tuple(args.target_countries) if args.target_countries else DEFAULT_TARGET_COUNTRIES
+    if args.target_countries:
+        normalized_targets: List[str] = []
+        for raw_country in args.target_countries:
+            code = normalize_country_label(raw_country)
+            if code and code not in normalized_targets:
+                normalized_targets.append(code)
+        target_countries = tuple(normalized_targets) if normalized_targets else DEFAULT_TARGET_COUNTRIES
+    else:
+        target_countries = DEFAULT_TARGET_COUNTRIES
     target_country_set = set(target_countries)
 
     for url in source_urls:
